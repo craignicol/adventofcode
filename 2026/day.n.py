@@ -11,7 +11,7 @@ class Test(unittest.TestCase):
         self.assertTrue(True)
 
     def test_result(self):
-        self.assertEqual(0, Elf().execute())
+        self.assertEqual("File Result", Elf().execute())
 
     def test_data(self):
         self.assertEqual(0, Elf().solve(self.data))
