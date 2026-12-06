@@ -3,6 +3,7 @@
 import unittest
 import typing
 from parameterized import parameterized
+from collections import defaultdict
 
 class Test(unittest.TestCase):
     data = """obbvb""".splitlines()
@@ -25,7 +26,18 @@ class Test(unittest.TestCase):
         [35, ["vvvvvv"]],
     ])
     def test_examples(self, expected, input):
-        self.assertEqual(expected, Elf().solve(input))
+        self.assertEqual(expected, Elf().complete_route(input))
+
+    @parameterized.expand([
+        [(32, "rrbbyy"), ["rybryb"]],
+        [(33, "rvvvbg"), ["vrvbvg"]],
+        [(55, None), ["groovyyoyo"]],
+        [(103, None), ["roygbvroygbvroygbv"]],
+    ])
+    def test_longest_route(self, expected, input):
+        self.assertEqual(expected[0], Elf().longest_route(input)[0])
+        if expected[1] is not None:
+            self.assertEqual(expected[1], Elf().longest_route(input)[1])
 
 class Elf():
     def open_file(self) -> list[str]:
@@ -34,7 +46,7 @@ class Elf():
         return [l.strip() for l in lines if len(l.strip()) > 0]
 
     def execute(self) -> int:
-        return self.solve(self.open_file())
+        return (self.solve(self.open_file()), self.longest_route(self.open_file())[0])
 
     def next_color_distance(self, current_color: str, next_color: str) -> int:
         route = "roygbv"
@@ -54,6 +66,20 @@ class Elf():
             total += distance_travelled
             current_color = color
         return total
+
+    def longest_route(self, line: str | list[str]) -> tuple[int, str]:
+        if isinstance(line, list):
+            line = ''.join(line)
+        count_colours = defaultdict(int)
+        for color in line:
+            count_colours[color] += 1
+        new_route = ''.join(["r" * count_colours['r'],
+                            "v" * count_colours['v'], 
+                            "b" * count_colours['b'], 
+                            "g" * count_colours['g'], 
+                            "y" * count_colours['y'], 
+                            "o" * count_colours['o']]  )
+        return (self.complete_route(new_route), new_route)
 
     def solve(self, data: list[str]) -> int:
         return self.complete_route(data[0])
