@@ -2,7 +2,7 @@
 
 import unittest
 import typing
-import parameterized
+from parameterized import parameterized
 
 class Test(unittest.TestCase):
     data = """""".splitlines()
@@ -16,7 +16,7 @@ class Test(unittest.TestCase):
     def test_data(self):
         self.assertEqual(0, Elf().solve(self.data))
 
-    @parameterized.parameterized.expand([
+    @parameterized.expand([
         [0, []],
     ])
     def test_examples(self, expected, input):
@@ -24,7 +24,7 @@ class Test(unittest.TestCase):
 
 class Elf():
     def open_file(self) -> list[str]:
-        with open('2025/input/day.0.txt') as inp:
+        with open('2026/input/day.0.txt') as inp:
             lines = inp.readlines()
         return [l.strip() for l in lines if len(l.strip()) > 0]
 
