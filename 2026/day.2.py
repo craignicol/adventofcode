@@ -56,7 +56,9 @@ class Elf():
         next_index = route.index(next_color)
         return (next_index - current_index) % len(route)
 
-    def complete_route(self, line: str) -> int:
+    def complete_route(self, line: str | list[str]) -> int:
+        if isinstance(line, list):
+            line = ''.join(line)
         total = 0
         if len(line) == 0:
             return total

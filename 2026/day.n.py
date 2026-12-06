@@ -11,6 +11,7 @@ class Test(unittest.TestCase):
         self.assertTrue(True)
 
     def test_result(self):
+        # Using a test assertion here means that we will always execute, regardless of the outcome of other tests.
         self.assertEqual("File Result", Elf().execute())
 
     def test_data(self):
